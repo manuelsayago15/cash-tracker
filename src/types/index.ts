@@ -2,18 +2,17 @@ export type ExpenseType = "Material" | "Gasto" | "Stock" | "Retención" | "Equip
 
 export type PaymentMethod = "Tarjeta de Crédito" | "Banco Estado" | "ScotiaBank" | "Mercadolibre" | "Efectivo"
 
+export type AddClient = Omit<Client, 'id'> & Omit<WorkSite, 'id' | 'clientId'>
+
 export interface Client {
     id: string
     name: string
-    commune: string
-    address: string
-    aptNumber?: number
 }
 
 export interface Work {
     id: string
     clientId: string
-    propertyId?: string
+    worksiteId: string
     date: string
     concept: string
     isInvoice: boolean
@@ -36,7 +35,7 @@ export interface Expense {
     paymentMethod: PaymentMethod
 }
 
-export interface Property {
+export interface WorkSite {
     id: string
     clientId: string
     commune: string

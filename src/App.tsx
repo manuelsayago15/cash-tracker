@@ -6,6 +6,8 @@ import Navbar from "./components/Navbar"
 //import AddClientForm from './components/AddClientForm'
 import Clients from './components/Clients'
 import AddWorkForm from './components/AddWorkForm'
+import Home from './components/Home'
+import AddClientForm from './components/AddClientForm'
 
 function App() {
 
@@ -14,8 +16,9 @@ function App() {
     <BrowserRouter>
       <Header />
       <Routes>
-        <Route path="/" element={<h1>Home</h1>} />
+        <Route path="/" element={<Home />} />
         <Route path="/works" element={<AddWorkForm />} />
+        <Route path="/addClients" element={<AddClientForm />} />
         <Route path="/expenses" />
         <Route path="/balance" />
         <Route path="/clients" element={<Clients />} />

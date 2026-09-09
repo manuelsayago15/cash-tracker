@@ -1,41 +1,41 @@
 import { useForm } from "react-hook-form"
-import type { Work, Property } from "../types"
+import type { Work } from "../types"
 import useClients from "../hooks/useClients"
+import useWorksites from "../hooks/useWorksites"
 import { addDoc, collection } from "firebase/firestore"
 import { db } from "../firebase/config"
 import { useState } from "react"
 
 const AddWorkForm = () => {
-    const { register, handleSubmit, reset, formState: { errors } } = useForm<Work>()
-    const { register: registerProperty, handleSubmit: handleProperty, formState: { errors: propertyErrors } } = useForm<Omit<Property, 'id' | 'clientId'>>()
-    const [showNewAddress, setShowNewAddress] = useState(false)
+    const { register, handleSubmit, reset, watch, formState: { errors } } = useForm<Work>()
+    const selectedClientId = watch("clientId")
+
+    const { worksites } = useWorksites(selectedClientId)
+    //const [showNewAddress, setShowNewAddress] = useState(false)
 
     const { clients, error } = useClients()
 
     const onSubmit = async (data: Work) => {
         console.log(data)
         try {
-            await addDoc(collection(db, 'clients'), data)
+            await addDoc(collection(db, 'works'), { 
+                clientId: data.clientId,
+                worksiteId: data.worksiteId,
+                date: data.date,
+                concept: data.concept,
+                isInvoice: data.isInvoice,
+                isPending: data.isPending,
+                amount: data.amount,
+                balance: data.balance,
+                paymentMethod: data.paymentMethod
+            })
+        
             reset()
             console.log('Trabajo guardado!')
         } catch (error) {
             console.error('Error al guardar trabajo: ', error)
         }
     }
-
-    const onSubmitProperty = async (data: Omit<Property, 'id' | 'clientId'>) => {
-        // guardar la nueva dirección en Firebase
-        console.log(data)
-        try {
-            await addDoc(collection(db, 'properties'), data)
-            reset()
-            console.log('Nueva dirección guardada!')
-        } catch (error) {
-            console.error('Error al guardar nueva dirección: ', error)
-        }
-    }
-
-    
 
     if (error) return <p>Error: {error}</p>
 
@@ -48,6 +48,13 @@ const AddWorkForm = () => {
                         <option key={client.id} value={client.id}>{client.name}</option>
                     ))}
                 </select>
+
+                <select {...register("worksiteId", { required: "La dirección es obligatoria" })}>
+                    <option value="">Selecciona una dirección</option>
+                    {worksites.map(worksite => (
+                        <option key={worksite.id} value={worksite.id}>{worksite.address}</option>
+                    ))}
+                </select>
                 
                 <label>Fecha: </label>
                 <input type="date" {...register("date")} />
@@ -57,34 +64,34 @@ const AddWorkForm = () => {
                 <input {...register("concept")} />
                 {errors.concept && <p>{errors.concept.message}</p>}
 
-                <button type="button" onClick={() => setShowNewAddress(true)}>
+                {/* <button type="button" onClick={() => setShowNewAddress(true)}>
                     + Nueva Dirección
                 </button>
 
                 {showNewAddress && (
                     <>
                         <label>Nueva dirección: </label>
-                        <input {...registerProperty("commune")} />
-                        {propertyErrors.commune && <p>{propertyErrors.commune.message}</p>}
+                        <input {...register("commune")} />
+                        {errors.commune && <p>{errors.commune.message}</p>}
 
-                        <input {...registerProperty("address")} />
-                        {propertyErrors.address && <p>{propertyErrors.address.message}</p>}
+                        <input {...register("address")} />
+                        {errors.address && <p>{errors.address.message}</p>}
 
-                        <input {...registerProperty("aptNumber")} />
-                        {propertyErrors.aptNumber && <p>{propertyErrors.aptNumber.message}</p>}
+                        <input {...register("aptNumber")} />
+                        {errors.aptNumber && <p>{errors.aptNumber.message}</p>}
 
-                        <button type="button" onClick={handleProperty(onSubmitProperty)}>
+                        <button type="button" onClick={handleSubmit(onSubmit)}>
                             + Nueva Dirección
                         </button>
                     </>
-                )}
+                )} */}
 
                 <label>Monto: </label>
-                <input {...register("amount", { valueAsNumber: true })} />
+                <input type="number" {...register("amount", { valueAsNumber: true, required: "El monto es obligatorio" })} />
                 {errors.amount && <p>{errors.amount.message}</p>}
                 
                 <label>Abono: </label>
-                <input {...register("balance", { valueAsNumber: true })} />
+                <input type="number" {...register("balance", { valueAsNumber: true })} />
                 {errors.balance && <p>{errors.balance.message}</p>}
                 
                 <select {...register("paymentMethod")}>
