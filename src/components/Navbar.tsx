@@ -1,13 +1,10 @@
-import { Link } from "react-router-dom"
+import NavItems from "./NavItems"
 
 const Navbar = () => {
     return (
-        <nav className="navbar">
-            <ul className="nav-links">
-                <Link to="/works">Trabajos</Link>
-                <Link to="/works">Gastos</Link>
-                <Link to="/works">Deudores</Link>
-                <Link to="/works">Balance Mensual</Link>
+        <nav className="fixed bottom-0 w-full bg-surface border-t p-3 md:hidden">
+            <ul className="flex justify-around">
+                <NavItems />
             </ul>
         </nav>
     )

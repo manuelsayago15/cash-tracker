@@ -16,7 +16,7 @@ export interface Work {
     date: string
     concept: string
     isInvoice: boolean
-    isPending: boolean
+    //isPending: boolean
     amount: number
     balance: number
     paymentMethod: PaymentMethod

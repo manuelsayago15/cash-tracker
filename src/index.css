@@ -1,20 +1,27 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-/* Mobile styles */
-.navbar {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    display: flex;
-    justify-content: center;
+@import "tailwindcss";
+
+@theme {
+  /* ── Capa 1: primitivos (los valores crudos) ── */
+  --color-blue-600: #2563eb;
+  --color-green-600: #16a34a;
+  --color-orange-500: #f97316;
+  --color-red-600: #dc2626;
+  --color-gray-900: #111827;
+  --color-gray-400: #9ca3af;
+  --color-white: #ffffff;
+  --color-slate-50: #f8fafc;
+
+  /* ── Capa 2: semánticos (apuntan a los primitivos) ── */
+  --color-primary: var(--color-blue-600);
+  --color-success: var(--color-green-600);
+  --color-warning: var(--color-orange-500);
+  --color-danger: var(--color-red-600);
+  --color-surface: var(--color-white);
+  --color-foreground: var(--color-gray-900);
+  --color-muted: var(--color-gray-400);
+  --color-background: var(--color-slate-50);
 }
 
-.nav-links {
-    display: flex;
-    flex-direction: row;
-    list-style: none;
-    gap: 1rem;
+body {
+  background-color: var(--color-background);
 }
